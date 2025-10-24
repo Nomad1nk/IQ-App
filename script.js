@@ -59,9 +59,9 @@ const QUESTIONS = [
     diff: "hard"
   },
   {
-    q: "The product of two siblings’ ages is 288. The older is 6 years older. Find the younger's approximate age.",
-    a: ["14.23", "15", "12", "10"],
-    correct: "14.23",
+    q: "The product of two siblings ages is 28. The older is 6 years older. Find the younger's approximate age.",
+    a: ["11", "15", "12", "10"],
+    correct: "11",
     weight: 3,
     diff: "hard"
   },
@@ -151,13 +151,16 @@ function selectAnswer(btn, q){
 const selected = btn.textContent;
 const buttons = choicesEl.querySelectorAll('button');
 buttons.forEach(b=>{
-b.disabled = true;
-b.classList.remove('correct', 'incorrect');
-b.style.background = '';
-b.style.color = '';
+  b.disabled = true;
+  b.classList.remove('correct', 'incorrect');
+  b.style.background = '';
+  b.style.color = '';
+  if(b.textContent === q.correct) {
+    b.classList.add('correct');
+  } else if(b.textContent === selected && selected!==q.correct) {
+    b.classList.add('incorrect');
+  }
 });
-if(btn.textContent === q.correct) btn.classList.add('correct');
-else btn.classList.add('incorrect');
 if(selected===q.correct) score += q.weight;
 setTimeout(() => {
   index++;
