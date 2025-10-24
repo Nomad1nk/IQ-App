@@ -11,10 +11,6 @@ function supportCoffee(count) {
 function submitSupport() {
     supportMessage = document.getElementById('supportMessage').value;
     const amount = selectedCoffees * 5;
-    
-    // Here you would typically integrate with a payment processor like PayPal or Stripe
-    // For this example, we'll just show the thank you message
-    
     document.querySelector('.support-card').classList.add('hidden');
     const thankYouCard = document.getElementById('thankYouCard');
     thankYouCard.classList.remove('hidden');
@@ -26,11 +22,10 @@ function submitSupport() {
         ${supportMessage ? `<br>"${supportMessage}"` : ''}
     `;
     
-    // Update Facebook share button URL with support details
     const shareButton = document.querySelector('.fb-share-button');
     const shareUrl = `https://your-domain.com/thanks?coffees=${selectedCoffees}&message=${encodeURIComponent(supportMessage)}`;
     shareButton.setAttribute('data-href', shareUrl);
-    FB.XFBML.parse(); // Refresh Facebook button
+    FB.XFBML.parse(); 
 }
 
 
@@ -181,12 +176,14 @@ result.classList.remove('hidden');
 const percent = (score / totalWeight) * 100;
 const iqEstimate = 80 + Math.round(percent * 0.9);
 let level = iqEstimate > 130 ? 'Genius' : iqEstimate > 110 ? 'Above Average' : iqEstimate > 90 ? 'Average' : 'Below Average';
+let emoji = '🧠';
+if (iqEstimate > 130) emoji = '🤓';
+else if (iqEstimate > 110) emoji = '😎';
+else if (iqEstimate > 90) emoji = '🙂';
+else emoji = '😅';
 const resultText = `Weighted Score: ${score}/${totalWeight}\nEstimated IQ: ${iqEstimate}\nLevel: ${level}`;
-scoreText.innerHTML = `<img src='https://cdn.buymeacoffee.com/assets/img/home-page/coffee-cup.svg' style='width:60px;margin-bottom:8px;'><br>${resultText.replace(/\n/g,'<br>')}`;
-
-// Facebook share button for result
 const fbShareDiv = document.getElementById('fb-share-result');
-const shareUrl = `https://www.buymeacoffee.com/nomad1nk?iq=${iqEstimate}&level=${encodeURIComponent(level)}`;
+const shareUrl = window.location.href;
 const shareQuote = `I scored ${iqEstimate} (${level}) on this IQ test!`;
 fbShareDiv.innerHTML = `<div class='fb-share-button' data-href='${shareUrl}' data-layout='button' data-size='large' data-quote='${shareQuote}'></div>`;
 if(window.FB) FB.XFBML.parse();
