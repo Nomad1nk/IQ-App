@@ -182,11 +182,11 @@ else if (iqEstimate > 110) emoji = '😎';
 else if (iqEstimate > 90) emoji = '🙂';
 else emoji = '😅';
 const resultText = `Weighted Score: ${score}/${totalWeight}\nEstimated IQ: ${iqEstimate}\nLevel: ${level}`;
+scoreText.innerHTML = `<span style='font-size:48px;'>${emoji}</span><br>${resultText.replace(/\n/g,'<br>')}`;
 const fbShareDiv = document.getElementById('fb-share-result');
 const shareUrl = window.location.href;
 const shareQuote = `I scored ${iqEstimate} (${level}) on this IQ test!`;
-fbShareDiv.innerHTML = `<div class='fb-share-button' data-href='${shareUrl}' data-layout='button' data-size='large' data-quote='${shareQuote}'></div>`;
-if(window.FB) FB.XFBML.parse();
+fbShareDiv.innerHTML = `<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareQuote)}" target="_blank" style="background:#1877f2;color:#fff;padding:10px 18px;border:none;border-radius:6px;display:inline-block;text-decoration:none;">Share on Facebook</a>`;
 progressBar.style.width = '100%';
 }
 
