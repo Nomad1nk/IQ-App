@@ -1,0 +1,91 @@
+body {
+background: linear-gradient(135deg, #424242, #39423e);
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-family: 'Segoe UI', sans-serif;
+margin: 0;
+}
+.container {
+background: #16161a;
+border-radius: 15px;
+width: 450px;
+padding: 30px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+text-align: center;
+}
+h1 { margin-bottom: 15px; }
+select, button {
+border-radius: 8px;
+padding: 10px;
+font-size: 1em;
+}
+button {
+background: #cfcfcf;
+color: #000000;
+border: none;
+cursor: pointer;
+margin-top: 10px;
+transition: 0.3s;
+}
+button:hover { background: #080808; }
+.choices button { width: 100%; margin-top: 8px; }
+.hidden { display: none; }
+#progressBar { height: 10px; background: #2cb67d; border-radius: 5px; margin: 15px 0; transition: width 0.3s; }
+.bmc-section {
+  margin-top: 40px;
+  background: #fffbe6;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(127,90,240,0.12);
+  padding: 24px;
+  text-align: center;
+}
+.bmc-img {
+  width: 180px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(44,182,125,0.12);
+}
+.bmc-link {
+  display: inline-block;
+  margin: 12px 0;
+  font-size: 1.2em;
+  color: #7f5af0;
+  background: #fffbe6;
+  border-radius: 8px;
+  padding: 8px 18px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s;
+}
+.bmc-link:hover {
+  background: #7f5af0;
+  color: #fffbe6;
+}
+.bmc-share {
+  margin-top: 18px;
+}
+.bmc-share-text {
+  margin-top: 8px;
+  color: #2cb67d;
+  font-size: 1em;
+  font-weight: 500;
+}
+.choice-btn {
+  background: #fffbe6;
+  color: #7f5af0;
+  border: 2px solid #7f5af0;
+  border-radius: 8px;
+  padding: 10px 0;
+  margin: 8px 0;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.choice-btn:hover {
+  background: #7f5af0;
+  color: #fffbe6;
+}
