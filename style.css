@@ -78,14 +78,28 @@ button:hover { background: #080808; }
   color: #7f5af0;
   border: 2px solid #7f5af0;
   border-radius: 8px;
-  padding: 10px 0;
-  margin: 8px 0;
-  font-size: 1em;
+  padding: 16px 0;
+  margin: 12px 0;
+  font-size: 1.2em;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
 }
-.choice-btn:hover {
+.choice-btn:hover, .choice-btn:active {
   background: #7f5af0;
   color: #fffbe6;
+}
+.choice-btn[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.choice-btn.correct {
+  background: #2cb67d !important;
+  color: #fff !important;
+}
+.choice-btn.incorrect {
+  background: #ef4565 !important;
+  color: #fff !important;
 }
