@@ -152,6 +152,7 @@ const selected = btn.textContent;
 const buttons = choicesEl.querySelectorAll('button');
 buttons.forEach(b=>{
 b.disabled = true;
+b.classList.remove('correct', 'incorrect');
 if(b.textContent === q.correct) b.classList.add('correct');
 else if(b.textContent === selected && selected!==q.correct) b.classList.add('incorrect');
 });
