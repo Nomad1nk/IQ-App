@@ -153,9 +153,11 @@ const buttons = choicesEl.querySelectorAll('button');
 buttons.forEach(b=>{
 b.disabled = true;
 b.classList.remove('correct', 'incorrect');
-if(b.textContent === q.correct) b.classList.add('correct');
-else if(b.textContent === selected && selected!==q.correct) b.classList.add('incorrect');
+b.style.background = '';
+b.style.color = '';
 });
+if(btn.textContent === q.correct) btn.classList.add('correct');
+else btn.classList.add('incorrect');
 if(selected===q.correct) score += q.weight;
 setTimeout(() => {
   index++;
